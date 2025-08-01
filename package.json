@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "node-cron": "^4.2.1"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}
