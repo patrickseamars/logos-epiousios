@@ -900,9 +900,10 @@ class BibleReadingBot {
 	startDailyNotifications() {
 		// Check every minute for notifications to send
 		cron.schedule("* * * * *", async () => {
-			const now = new Date();
-			const currentHour = now.getHours();
-			const currentMinute = now.getMinutes();
+			// Use Temporal API for Eastern Time
+			const now = Temporal.Now.zonedDateTime("minute", "America/New_York");
+			const currentHour = now.hour;
+			const currentMinute = now.minute;
 
 			for (const [guildId, guildPlans] of this.readingPlans.entries()) {
 				for (const [planName, plan] of guildPlans.entries()) {
