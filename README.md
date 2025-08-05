@@ -46,9 +46,14 @@ npm install
    - Select permissions: `Send Messages`, `Use Slash Commands`, `Embed Links`
    - Use the generated URL to invite the bot
 
-5. **Start the bot:**
+5. **Run tests (optional but recommended):**
 ```bash
-node index.js
+npm test
+```
+
+6. **Start the bot:**
+```bash
+npm start
 ```
 
 ## 🎯 Usage Examples
@@ -105,6 +110,57 @@ node index.js
 | **Wisdom Literature** | Job, Psalms, Proverbs, Ecclesiastes, Song of Solomon | 243 chapters |
 | **Major Prophets** | Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel | 183 chapters |
 | **Minor Prophets** | Hosea through Malachi | 67 chapters |
+
+## 🧪 Testing & Quality Assurance
+
+This project includes comprehensive unit tests to ensure reliability before deployment.
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode (re-runs on file changes)
+npm run test:watch
+
+# Run tests with coverage report
+npm run test:coverage
+```
+
+### Test Coverage
+
+The test suite covers:
+- ✅ Bot initialization and configuration
+- ✅ Data loading and saving
+- ✅ Eastern Time handling (EST/EDT transitions)
+- ✅ Bible book and chapter validation
+- ✅ Reading plan progress calculation
+- ✅ Notification scheduling logic
+- ✅ Book series validation
+- ✅ Error handling and edge cases
+
+### Pre-Deployment Safety
+
+**Important:** Tests run automatically before starting the bot due to the `prestart` script.
+
+```bash
+# This runs tests first, then starts the bot if tests pass
+npm start
+```
+
+If tests fail, the bot won't start, preventing deployment of broken code.
+
+### Manual Testing Checklist
+
+Before deploying to production:
+
+- [ ] Bot appears online in Discord
+- [ ] All slash commands register correctly  
+- [ ] Can create, list, and remove reading plans
+- [ ] Notification time setting works
+- [ ] Data persists after bot restart
+- [ ] Eastern Time conversion is accurate
 
 ## 🔧 Configuration
 

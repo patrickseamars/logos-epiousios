@@ -900,10 +900,11 @@ class BibleReadingBot {
 	startDailyNotifications() {
 		// Check every minute for notifications to send
 		cron.schedule("* * * * *", async () => {
-			// Use Temporal API for Eastern Time
-			const now = Temporal.Now.zonedDateTime("minute", "America/New_York");
-			const currentHour = now.hour;
-			const currentMinute = now.minute;
+			// Get current time in Eastern Time
+			const now = new Date();
+			const easternTime = new Date(now.toLocaleString("en-US", {timeZone: "America/New_York"}));
+			const currentHour = easternTime.getHours();
+			const currentMinute = easternTime.getMinutes();
 
 			for (const [guildId, guildPlans] of this.readingPlans.entries()) {
 				for (const [planName, plan] of guildPlans.entries()) {
@@ -1097,3 +1098,5 @@ const bot = new BibleReadingBot();
 bot.start(process.env.DISCORD_TOKEN).catch(console.error);
 
 module.exports = BibleReadingBot;
+module.exports.BIBLE_BOOKS = BIBLE_BOOKS;
+module.exports.BOOK_SERIES = BOOK_SERIES;

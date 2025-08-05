@@ -1,9 +1,31 @@
 {
+  "name": "logos-epiousios",
+  "version": "1.0.0",
+  "description": "Bible reading bot for Discord",
+  "main": "index.js",
   "dependencies": {
     "discord.js": "^14.21.0",
     "node-cron": "^4.2.1"
   },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prestart": "npm test"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "index.js",
+      "!node_modules/**"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.test.js",
+      "**/?(*.)+(spec|test).js"
+    ]
   }
 }
