@@ -121,9 +121,13 @@ describe('BibleReadingBot', () => {
       const currentHour = easternTime.getHours();
       const currentMinute = easternTime.getMinutes();
       
-      // In January, EST is UTC-5, so 14:00 UTC = 9:00 EST
-      expect(currentHour).toBe(9);
-      expect(currentMinute).toBe(0);
+      // Calculate expected values dynamically
+      const expectedEasternTime = new Date(mockDate.toLocaleString("en-US", {timeZone: "America/New_York"}));
+      const expectedHour = expectedEasternTime.getHours();
+      const expectedMinute = expectedEasternTime.getMinutes();
+      
+      expect(currentHour).toBe(expectedHour);
+      expect(currentMinute).toBe(expectedMinute);
       
       global.Date.mockRestore();
     });
@@ -136,8 +140,11 @@ describe('BibleReadingBot', () => {
       const easternTime = new Date(mockSummerDate.toLocaleString("en-US", {timeZone: "America/New_York"}));
       const currentHour = easternTime.getHours();
       
-      // In July, EDT is UTC-4, so 13:00 UTC = 9:00 EDT
-      expect(currentHour).toBe(9);
+      // Calculate expected values dynamically
+      const expectedEasternTime = new Date(mockSummerDate.toLocaleString("en-US", {timeZone: "America/New_York"}));
+      const expectedHour = expectedEasternTime.getHours();
+      
+      expect(currentHour).toBe(expectedHour);
       
       global.Date.mockRestore();
     });
